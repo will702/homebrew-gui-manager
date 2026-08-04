@@ -91,11 +91,26 @@ xcodebuild \
   -destination 'platform=macOS' \
   build
 
-# Release .app + zip
+# Release .app + zip + DMG
 ./Scripts/package-release.sh
 # → dist/HomebrewManager.app
 # → dist/HomebrewManager.zip
+# → dist/HomebrewManager.dmg
 ```
+
+### GitHub Actions — auto DMG bundler
+
+Workflow [`.github/workflows/release-dmg.yml`](.github/workflows/release-dmg.yml) runs on **macos-15**:
+
+| Trigger | Result |
+|---------|--------|
+| Push to `main` | Release DMG + ZIP uploaded as **Actions artifacts** (30 days) |
+| Tag `v*` (e.g. `git tag v1.0.0 && git push --tags`) | Artifacts + **GitHub Release** with DMG/ZIP |
+| **Actions → Bundle DMG → Run workflow** | Manual build; optional draft release |
+
+CI packages are **unsigned**. First launch may need **Right-click → Open**.
+
+Local DMG-only (after `.app` exists): `./Scripts/create-dmg.sh`
 
 ### Tests
 

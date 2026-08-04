@@ -17,8 +17,10 @@
 ```bash
 open HomebrewManager.xcworkspace
 # or
-./Scripts/package-release.sh
+./Scripts/package-release.sh   # → dist/*.app, *.zip, *.dmg
 ```
+
+CI DMG: `.github/workflows/release-dmg.yml` (push main → artifacts; tag `v*` → GitHub Release)
 
 Tests: `xcodebuild -workspace HomebrewManager.xcworkspace -scheme HomebrewManager -destination 'platform=macOS' test`
 
