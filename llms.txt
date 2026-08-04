@@ -48,6 +48,7 @@ Tests: `xcodebuild -workspace HomebrewManager.xcworkspace -scheme HomebrewManage
 | File | Audience |
 |------|----------|
 | README.md | Humans — features, build, architecture |
+| docs/VISUALS.md | Flowcharts, Mermaid, generated diagrams |
 | AGENTS.md | Coding agents — conventions |
 | CONTRIBUTING.md | Contributors |
 | CITATION.cff | Citation |

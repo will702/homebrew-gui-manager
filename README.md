@@ -15,6 +15,11 @@
   <a href="#build-from-source"><img src="https://img.shields.io/badge/Xcode-16%2B-blue.svg" alt="Xcode 16+"></a>
   <a href="https://brew.sh"><img src="https://img.shields.io/badge/requires-Homebrew-FBB040.svg" alt="Requires Homebrew"></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/llms.txt-ready-111111.svg" alt="llms.txt"></a>
+  <a href="docs/VISUALS.md"><img src="https://img.shields.io/badge/docs-flowcharts-informational.svg" alt="Flowcharts"></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/features-map.png" alt="Homebrew Manager feature map" width="720">
 </p>
 
 ---
@@ -115,6 +120,10 @@ xcrun stapler staple dist/HomebrewManager.app
 
 ## Architecture
 
+<p align="center">
+  <img src="docs/images/architecture-overview.png" alt="Architecture overview" width="720">
+</p>
+
 ```
 HomebrewManager.xcworkspace
 ├── HomebrewManager/              # @main app shell + Assets.xcassets
@@ -127,6 +136,7 @@ HomebrewManager.xcworkspace
 │       └── Components/           # Console, confirm sheets, banners
 ├── Config/                       # xcconfig, entitlements, export options
 ├── Resources/Brand/              # Logo / icns masters
+├── docs/                         # Flowcharts + generated visuals
 └── Scripts/package-release.sh
 ```
 
@@ -140,6 +150,8 @@ flowchart LR
   Runner --> Log[CommandLogStore]
   Log --> Console[Live Console]
 ```
+
+More diagrams (safety flow, sequence charts, state machine): **[docs/VISUALS.md](docs/VISUALS.md)**.
 
 `BrewService` is the only facade for brew operations. Prefer official JSON flags:
 
@@ -164,6 +176,7 @@ Structured project context for LLMs and coding agents:
 - [`llms.txt`](llms.txt) — machine-readable project summary
 - [`AGENTS.md`](AGENTS.md) — contributor / agent guidelines
 - [`CITATION.cff`](CITATION.cff) — how to cite this software
+- [`docs/VISUALS.md`](docs/VISUALS.md) — flowcharts + generated architecture images
 
 ## Acknowledgments & citations
 
