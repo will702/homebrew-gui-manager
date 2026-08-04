@@ -1,0 +1,59 @@
+# Homebrew Manager — context for AI agents
+
+> Machine-oriented summary. Humans: start with README.md.
+
+## Project
+
+- **Name:** Homebrew Manager
+- **Repo:** https://github.com/will702/homebrew-gui-manager
+- **Type:** Native macOS SwiftUI application
+- **Purpose:** GUI wrapper around the Homebrew (`brew`) CLI for package maintenance
+- **License:** MIT
+- **Platform:** macOS 14+, Xcode 16+ / Swift 6.1
+- **Not:** a Homebrew reimplementation; does not install Homebrew; not Mac App Store sandboxed
+
+## Build
+
+```bash
+open HomebrewManager.xcworkspace
+# or
+./Scripts/package-release.sh
+```
+
+Tests: `xcodebuild -workspace HomebrewManager.xcworkspace -scheme HomebrewManager -destination 'platform=macOS' test`
+
+## Source layout
+
+- App entry: `HomebrewManager/HomebrewManagerApp.swift`
+- Feature module: `HomebrewManagerPackage/Sources/HomebrewManagerFeature/`
+  - `Brew/` — CommandRunner, BrewService, BrewPathResolver, BrewError
+  - `Models/` — brew JSON Codable types, InstalledPackage, OutdatedPackage, ManagedService
+  - `Stores/` — AppModel, CommandLogStore, AppSettings
+  - `Views/` — Installed, Outdated, Search, Maintenance, Taps, Services, Doctor, Settings
+  - `Components/` — ConsolePanel, confirm sheets, banners
+- Config: `Config/*.xcconfig`, entitlements (sandbox OFF), ExportOptions
+- Brand: `Resources/Brand/`
+
+## Runtime rules
+
+- Always invoke `brew` via BrewService / CommandRunner; never parse Cellar directly
+- Prefer JSON: `brew info --json=v2`, `brew outdated --json=v2`
+- Fast installed list: `brew list --formula/--cask --versions`
+- Quiet reads (suppress bulk console output); stream mutating commands
+- Set env: HOMEBREW_NO_AUTO_UPDATE=1, HOMEBREW_NO_ENV_HINTS=1
+- Destructive UI actions must show confirm sheet with exact command
+
+## Docs map
+
+| File | Audience |
+|------|----------|
+| README.md | Humans — features, build, architecture |
+| AGENTS.md | Coding agents — conventions |
+| CONTRIBUTING.md | Contributors |
+| CITATION.cff | Citation |
+| SECURITY.md | Vulnerability reports |
+| LICENSE | MIT |
+
+## Keywords
+
+homebrew, brew, macos, swiftui, package-manager, gui, cask, formula, developer-tools, open-source

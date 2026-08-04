@@ -1,0 +1,10 @@
+// Release.xcconfig
+#include "Shared.xcconfig"
+
+// Prefer Developer ID Application when available; falls back to local signing.
+// Override at build time: CODE_SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)"
+CODE_SIGN_STYLE = Automatic
+ENABLE_HARDENED_RUNTIME = YES
+SWIFT_OPTIMIZATION_LEVEL = -O
+COPY_PHASE_STRIP = NO
+DEAD_CODE_STRIPPING = YES

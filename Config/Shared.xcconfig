@@ -1,0 +1,38 @@
+// Shared.xcconfig
+// Shared identity + packaging settings for Homebrew Manager
+
+// ==========================================
+// Project Identity
+// ==========================================
+PRODUCT_NAME = HomebrewManager
+PRODUCT_DISPLAY_NAME = Homebrew Manager
+PRODUCT_BUNDLE_IDENTIFIER = com.willson.HomebrewManager
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// ==========================================
+// Platform Configuration
+// ==========================================
+MACOSX_DEPLOYMENT_TARGET = 14.0
+
+// ==========================================
+// Info.plist (generated)
+// ==========================================
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = $(PRODUCT_DISPLAY_NAME)
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.developer-tools
+INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026. All rights reserved.
+INFOPLIST_KEY_LSMinimumSystemVersion = $(MACOSX_DEPLOYMENT_TARGET)
+
+// ==========================================
+// Assets
+// ==========================================
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+
+// ==========================================
+// Entitlements / signing readiness
+// ==========================================
+// Sandbox stays OFF (Homebrew needs unrestricted FS + process execution).
+CODE_SIGN_ENTITLEMENTS = Config/HomebrewManager.entitlements
+ENABLE_HARDENED_RUNTIME = YES

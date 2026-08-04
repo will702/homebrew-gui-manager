@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: Homebrew Manager
+message: If you use this software, please cite it using these metadata.
+type: software
+authors:
+  - family-names: Willson
+    given-names: Gregorius
+    alias: will702
+repository-code: "https://github.com/will702/homebrew-gui-manager"
+url: "https://github.com/will702/homebrew-gui-manager"
+abstract: >-
+  Native macOS SwiftUI GUI for Homebrew package maintenance: install, upgrade,
+  uninstall, cleanup, autoremove, taps, services, doctor, and live brew console.
+keywords:
+  - homebrew
+  - brew
+  - macos
+  - swiftui
+  - package-manager
+  - gui
+  - developer-tools
+  - cask
+  - formula
+license: MIT
+version: 1.0.0
+date-released: "2026-08-04"
