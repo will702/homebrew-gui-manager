@@ -48,7 +48,7 @@ jobs:
           MARKETING_VERSION: ${{ steps.version.outputs.version }}
           DERIVED_DATA_PATH: ${{ github.workspace }}/.derivedData
         run: |
-          chmod +x Scripts/package-release.sh Scripts/create-dmg.sh
+          chmod +x Scripts/*.sh
           ./Scripts/package-release.sh
 
       - name: Upload artifacts
@@ -74,15 +74,31 @@ jobs:
           body: |
             ## Homebrew Manager ${{ steps.version.outputs.version }}
 
-            Unsigned CI build (no Developer ID). Gatekeeper may require **Right-click → Open** the first time.
+            ### Install with Homebrew
+
+            ```bash
+            brew tap will702/gui-manager
+            brew install --cask homebrew-manager
+            ```
+
+            Or via the personal tap:
+
+            ```bash
+            brew tap will702/tap
+            brew install --cask homebrew-manager
+            ```
+
+            Unsigned CI build. First launch may need **Right-click → Open**, or:
+
+            ```bash
+            brew install --cask --no-quarantine homebrew-manager
+            ```
 
             ### Downloads
             - **DMG** — drag **Homebrew Manager** into Applications
             - **ZIP** — alternate archive of the `.app`
 
             Requires **macOS 14+** and [Homebrew](https://brew.sh).
-
-            See [README](https://github.com/${{ github.repository }}#readme) for build & architecture details.
           files: |
             dist/HomebrewManager.dmg
             dist/HomebrewManager-${{ steps.version.outputs.version }}.dmg
@@ -100,3 +116,43 @@ jobs:
           files: |
             dist/HomebrewManager.dmg
             dist/HomebrewManager.zip
+
+      - name: Bump Homebrew cask (this repo)
+        if: github.ref_type == 'tag'
+        run: |
+          chmod +x Scripts/update-cask.sh
+          ./Scripts/update-cask.sh "${{ steps.version.outputs.version }}" \
+            "dist/HomebrewManager-${{ steps.version.outputs.version }}.dmg"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/homebrew-manager.rb
+          if git diff --staged --quiet; then
+            echo "Cask already up to date"
+          else
+            git commit -m "chore(cask): bump homebrew-manager to ${{ steps.version.outputs.version }}"
+            git push origin HEAD:main
+          fi
+
+      - name: Sync cask to will702/homebrew-tap
+        if: github.ref_type == 'tag'
+        continue-on-error: true
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TOKEN="${TAP_TOKEN:-$GITHUB_TOKEN}"
+          TAP_DIR="$(mktemp -d)"
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/will702/homebrew-tap.git" "$TAP_DIR"
+          mkdir -p "$TAP_DIR/Casks"
+          cp Casks/homebrew-manager.rb "$TAP_DIR/Casks/homebrew-manager.rb"
+          cd "$TAP_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/homebrew-manager.rb
+          if git diff --staged --quiet; then
+            echo "Tap cask already up to date"
+          else
+            git commit -m "chore(cask): bump homebrew-manager to ${{ steps.version.outputs.version }}"
+            git push origin HEAD:main
+          fi

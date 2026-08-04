@@ -57,7 +57,29 @@ Homebrew is powerful on the CLI. Day-to-day maintenance — outdated packages, l
 - **Xcode 16+** (Swift 6.1 toolchain) to build from source
 - **[Homebrew](https://brew.sh)** installed (`/opt/homebrew/bin/brew` or `/usr/local/bin/brew`, or a custom path)
 
-## Quick start (users)
+## Install with Homebrew
+
+```bash
+brew tap will702/gui-manager
+brew install --cask homebrew-manager
+```
+
+Already using `will702/tap`?
+
+```bash
+brew tap will702/tap
+brew install --cask homebrew-manager
+```
+
+Unsigned builds may need quarantine bypass on first open:
+
+```bash
+brew install --cask --no-quarantine homebrew-manager
+```
+
+Then launch **Homebrew Manager** from Applications (requires [Homebrew](https://brew.sh) itself for managing packages).
+
+## Quick start (from source)
 
 1. Install [Homebrew](https://brew.sh) if needed.
 2. Build a Release app (see below) or open the workspace in Xcode and Run.
@@ -98,15 +120,17 @@ xcodebuild \
 # → dist/HomebrewManager.dmg
 ```
 
-### GitHub Actions — auto DMG bundler
+### GitHub Actions — auto DMG + cask bump
 
 Workflow [`.github/workflows/release-dmg.yml`](.github/workflows/release-dmg.yml) runs on **macos-15**:
 
 | Trigger | Result |
 |---------|--------|
 | Push to `main` | Release DMG + ZIP uploaded as **Actions artifacts** (30 days) |
-| Tag `v*` (e.g. `git tag v1.0.0 && git push --tags`) | Artifacts + **GitHub Release** with DMG/ZIP |
+| Tag `v*` (e.g. `git tag v1.0.1 && git push --tags`) | GitHub Release + updates [`Casks/homebrew-manager.rb`](Casks/homebrew-manager.rb) + syncs to `will702/homebrew-tap` (optional `TAP_TOKEN` secret) |
 | **Actions → Bundle DMG → Run workflow** | Manual build; optional draft release |
+
+Install token: `brew tap will702/gui-manager` (this repo) or `brew tap will702/tap`.
 
 CI packages are **unsigned**. First launch may need **Right-click → Open**.
 
