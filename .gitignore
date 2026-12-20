@@ -63,3 +63,8 @@ fastlane/test_output
 # Local release packaging
 dist/
 .derivedData/
+
+# Remotion promo
+promo/node_modules/
+promo/out/
+promo/.remotion/

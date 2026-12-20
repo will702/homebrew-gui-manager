@@ -12,6 +12,15 @@
 - **Platform:** macOS 14+, Xcode 16+ / Swift 6.1
 - **Not:** a Homebrew reimplementation; does not install Homebrew; not Mac App Store sandboxed
 
+## Install (Homebrew cask)
+
+```bash
+brew tap will702/gui-manager   # or: brew tap will702/tap
+brew install --cask will702/tap/homebrew-manager
+```
+
+Cask formula: `Casks/homebrew-manager.rb` (auto-bumped on `v*` tags).
+
 ## Build
 
 ```bash
@@ -20,7 +29,7 @@ open HomebrewManager.xcworkspace
 ./Scripts/package-release.sh   # → dist/*.app, *.zip, *.dmg
 ```
 
-CI DMG: `.github/workflows/release-dmg.yml` (push main → artifacts; tag `v*` → GitHub Release)
+CI DMG: `.github/workflows/release-dmg.yml` (push main → artifacts; tag `v*` → GitHub Release + cask bump)
 
 Tests: `xcodebuild -workspace HomebrewManager.xcworkspace -scheme HomebrewManager -destination 'platform=macOS' test`
 

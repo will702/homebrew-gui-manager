@@ -19,7 +19,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/features-map.png" alt="Homebrew Manager feature map" width="720">
+  <img src="docs/promo/homebrew-manager-promo.gif" alt="Homebrew Manager promo" width="720">
+</p>
+
+<p align="center">
+  <a href="docs/promo/homebrew-manager-promo.mp4">Watch MP4</a> ·
+  <a href="promo/">Remotion source</a>
 </p>
 
 ---
